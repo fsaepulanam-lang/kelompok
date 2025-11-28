@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All-in-One Converter</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.container {
+    width: 800px; /* Lebarkan kotak biru lebih besar */
+    padding: 50px;
+}
+.result {
+    font-size: 22px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.2);
+    margin-top: 10px;
+    text-align: center;
+}
+.nav-buttons button {
+    font-size: 20px;
+}
+.calculator-grid button {
+    font-size: 18px;
+    padding: 20px;
+}
+#calc-display {
+    font-size: 24px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Konversi & Kalkulator</h2>
+
+  <div class="nav-buttons">
+    <button class="tab-btn active" data-target="numberSection">Angka → Bahasa Inggris</button>
+    <button class="tab-btn" data-target="tempSection">Suhu</button>
+    <button class="tab-btn" data-target="moneySection">Mata Uang</button>
+    <button class="tab-btn" data-target="calcSection">Kalkulator</button>
+  </div>
+
+  <!-- Number to English Words -->
+  <div class="section active" id="numberSection">
+    <input type="number" id="numberInput" placeholder="Masukkan angka" />
+    <button class="convert" id="convertNumberBtn">Konversi</button>
+    <div class="result" id="numberResult"></div>
+  </div>
+
+  <!-- Temperature Converter -->
+  <div class="section" id="tempSection">
+    <input type="number" id="tempInput" placeholder="Masukkan suhu" />
+    <select id="tempType">
+      <option value="c">Celsius</option>
+      <option value="f">Fahrenheit</option>
+      <option value="k">Kelvin</option>
+    </select>
+    <button class="convert" id="convertTempBtn">Konversi</button>
+    <div class="result" id="tempResult"></div>
+  </div>
+
+  <!-- Currency Converter -->
+  <div class="section" id="moneySection">
+    <input type="number" id="moneyInput" placeholder="Masukkan jumlah" />
+    <select id="moneyFrom">
+      <option value="IDR">IDR 🇮🇩</option>
+      <option value="USD">USD 🇺🇸</option>
+      <option value="EUR">EUR 🇪🇺</option>
+    </select>
+    <select id="moneyTo">
+      <option value="IDR">IDR 🇮🇩</option>
+      <option value="USD">USD 🇺🇸</option>
+      <option value="EUR">EUR 🇪🇺</option>
+    </select>
+    <button class="convert" id="convertMoneyBtn">Konversi</button>
+    <div class="result" id="moneyResult"></div>
+  </div>
+
+  <!-- Kalkulator -->
+  <div class="section" id="calcSection">
+    <h3>Kalkulator</h3>
+    <input type="text" id="calc-display" disabled>
+    <div class="calculator-grid">
+      <button onclick="pressKey('7')">7</button>
+      <button onclick="pressKey('8')">8</button>
+      <button onclick="pressKey('9')">9</button>
+      <button onclick="pressKey('/')">:</button>
+
+      <button onclick="pressKey('4')">4</button>
+      <button onclick="pressKey('5')">5</button>
+      <button onclick="pressKey('6')">6</button>
+      <button onclick="pressKey('*')">x</button>
+
+      <button onclick="pressKey('1')">1</button>
+      <button onclick="pressKey('2')">2</button>
+      <button onclick="pressKey('3')">3</button>
+      <button onclick="pressKey('-')">-</button>
+
+      <button onclick="pressKey('0')">0</button>
+      <button onclick="pressKey('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="pressKey('+')">+</button>
+
+      <button onclick="clearCalc()" style="grid-column: span 4; background:#ff6b6b; color:white;">CLEAR</button>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+<script>
+// Number to English Words conversion
+document.getElementById('convertNumberBtn').addEventListener('click', function(){
+    const num = parseInt(document.getElementById('numberInput').value);
+    if(!isNaN(num)) {
+        document.getElementById('numberResult').innerText = `${num} → ${numberToWords(num)}`;
+    } else {
+        document.getElementById('numberResult').innerText = 'Masukkan angka valid';
+    }
+});
+
+function numberToWords(num){
+    const ones=["","one","two","three","four","five","six","seven","eight","nine"];
+    const teens=["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+    const tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+    if(num===0) return "zero";
+    if(num<10) return ones[num];
+    if(num<20) return teens[num-10];
+    if(num<100) return tens[Math.floor(num/10)] + (num%10!==0 ? "-"+ones[num%10] : "");
+    if(num<1000) return ones[Math.floor(num/100)] + " hundred" + (num%100!==0 ? " "+numberToWords(num%100) : "");
+    if(num<100000) return numberToWords(Math.floor(num/1000)) + " thousand" + (num%1000!==0 ? " "+numberToWords(num%1000) : "");
+    return "number too large";
+}
+
+// Kalkulator functions
+let calcValue = '';
+function pressKey(key){
+    calcValue += key;
+    document.getElementById('calc-display').value = calcValue;
+}
+function calculate(){
+    try{
+        calcValue = eval(calcValue).toString();
+        document.getElementById('calc-display').value = calcValue;
+    } catch(e){
+        document.getElementById('calc-display').value = 'Error';
+        calcValue = '';
+    }
+}
+function clearCalc(){
+    calcValue = '';
+    document.getElementById('calc-display').value = '';
+}
+</script>
+</body>
+</html>

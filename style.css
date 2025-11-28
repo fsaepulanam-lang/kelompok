@@ -1,0 +1,295 @@
+/* style.css */
+
+/* Tambahan untuk kalkulator */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.calculator-grid button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.8);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #333;
+}
+
+.calculator-grid button:hover {
+    background: #ffffff;
+}
+
+#calc-display {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #d9d9d9; /* background luar abu */ /* background luar biru pastel */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+.container {
+    background: #2196F3; /* background dalam biru */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    width: 500px;
+    color: #fff;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.nav-buttons button {
+    flex: 1;
+    margin: 0 5px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.nav-buttons button.active, .nav-buttons button:hover {
+    background: rgba(255,255,255,0.6);
+    color: #333;
+}
+
+.section {
+    display: none;
+    margin-bottom: 25px;
+}
+
+.section.active {
+    display: block;
+}
+
+input, select, button.convert {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+input::placeholder {
+    color: #eee;
+}
+
+select option {
+    background: #2196F3;
+    color: #fff;
+}
+
+button.convert {
+    background: #4CAF50;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button.convert:hover {
+    background: #45a049;
+}
+
+.result {
+    background: rgba(255,255,255,0.2);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #fff;
+}
+
+/* === Tambahan: Perbesar kotak utama === */
+.container {
+    width: 600px;
+}
+
+/* === HTML untuk Menu Kalkulator (Tambahkan di index.html) === */
+/*
+<div class="section" id="calcSection">
+    <h2>Kalkulator</h2>
+    <input type="text" id="calc-display" disabled>
+    <div class="calculator-grid">
+        <button onclick="calcPress('7')">7</button>
+        <button onclick="calcPress('8')">8</button>
+        <button onclick="calcPress('9')">9</button>
+        <button onclick="calcPress('/')">/</button>
+        <button onclick="calcPress('4')">4</button>
+        <button onclick="calcPress('5')">5</button>
+        <button onclick="calcPress('6')">6</button>
+        <button onclick="calcPress('*')">*</button>
+        <button onclick="calcPress('1')">1</button>
+        <button onclick="calcPress('2')">2</button>
+        <button onclick="calcPress('3')">3</button>
+        <button onclick="calcPress('-')">-</button>
+        <button onclick="calcPress('0')">0</button>
+        <button onclick="calcPress('.')">.</button>
+        <button onclick="calcEqual()">=</button>
+        <button onclick="calcPress('+')">+</button>
+        <button onclick="calcClear()" style="grid-column: span 4; background:#ff6b6b; color:#fff;">CLEAR</button>
+    </div>
+</div>
+*/
+
+/* === Tambahkan Tombol Menu Kalkulator di Navigation HTML === */
+/*
+<button onclick="showSection('calcSection')">Kalkulator</button>
+*/
+
+/* === JavaScript untuk Kalkulator (Tambahkan di script.js
+
+// === MENU HOME ===
+function showHome() {
+    document.getElementById('content').innerHTML = `
+        <h2>Selamat Datang!</h2>
+        <p>Pilih menu di samping untuk melihat informasi.</p>
+    `;
+}
+
+// === MENU TARIAN ===
+function showTarian() {
+    document.getElementById('content').innerHTML = `
+        <h2>Tarian Tradisional</h2>
+        <img src="img/tari.jpg" class="img-box" />
+        <p>Tari tradisional Indonesia memiliki keunikan budaya setiap daerah.</p>
+    `;
+}
+
+// === MENU MAKANAN ===
+function showMakanan() {
+    document.getElementById('content').innerHTML = `
+        <h2>Makanan Khas</h2>
+        <img src="img/makanan.jpg" class="img-box" />
+        <p>Makanan khas Indonesia penuh rempah dan cita rasa yang kuat.</p>
+    `;
+}
+
+// === MENU RUMAH ADAT ===
+function showRumahAdat() {
+    document.getElementById('content').innerHTML = `
+        <h2>Rumah Adat</h2>
+        <img src="img/rumah.jpg" class="img-box" />
+        <p>Rumah adat Indonesia memiliki bentuk unik dan ciri khas daerah.</p>
+    `;
+}
+
+// === MENU KALKULATOR ===
+function showCalculator() {
+    document.getElementById('content').innerHTML = `
+        <h2>Kalkulator</h2>
+        <input type="text" id="calc-display" disabled>
+        <div class="calculator-grid">
+            <button onclick="pressKey('7')">7</button>
+            <button onclick="pressKey('8')">8</button>
+            <button onclick="pressKey('9')">9</button>
+            <button onclick="pressKey('/')">/</button>
+
+            <button onclick="pressKey('4')">4</button>
+            <button onclick="pressKey('5')">5</button>
+            <button onclick="pressKey('6')">6</button>
+            <button onclick="pressKey('*')">×</button>
+
+            <button onclick="pressKey('1')">1</button>
+            <button onclick="pressKey('2')">2</button>
+            <button onclick="pressKey('3')">3</button>
+            <button onclick="pressKey('-')">-</button>
+
+            <button onclick="pressKey('0')">0</button>
+            <button onclick="pressKey('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="pressKey('+')">+</button>
+
+            <button onclick="clearCalc()" style="grid-column: span 4; background:#ffb3b3; font-weight:bold;">CLEAR</button>
+        </div>
+    `;
+}
+
+let calcValue = "";
+
+function pressKey(key) {
+    calcValue += key;
+    document.getElementById("calc-display").value = calcValue;
+}
+
+function calculate() {
+    try {
+        calcValue = eval(calcValue).toString();
+        document.getElementById("calc-display").value = calcValue;
+    } catch {
+        document.getElementById("calc-display").value = "Error";
+        calcValue = "";
+    }
+}
+
+function clearCalc() {
+    calcValue = "";
+    document.getElementById("calc-display").value = "";
+}) === */
+/*
+let calcCurrent = '';
+function calcPress(val) {
+    calcCurrent += val;
+    document.getElementById('calc-display').value = calcCurrent;
+}
+function calcClear() {
+    calcCurrent = '';
+    document.getElementById('calc-display').value = '';
+}
+function calcEqual() {
+    try {
+        calcCurrent = eval(calcCurrent).toString();
+        document.getElementById('calc-display').value = calcCurrent;
+    } catch {
+        document.getElementById('calc-display').value = 'Error';
+        calcCurrent = '';
+    }
+}
+*/
